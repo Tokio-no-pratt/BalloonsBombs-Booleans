@@ -8,7 +8,7 @@ public class PlayerControllerX : MonoBehaviour
 
     public float floatForce;
     private float gravityModifier = 1.5f;
-    private Rigidbody playerRb;
+    private Rigidbody PlayerRb;
 
     public ParticleSystem explosionParticle;
     public ParticleSystem fireworksParticle;
@@ -24,12 +24,13 @@ public class PlayerControllerX : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        playerRb = GetComponent<Rigidbody>();
+        
+        PlayerRb = GetComponent < Rigidbody>();
         Physics.gravity *= gravityModifier;
         playerAudio = GetComponent<AudioSource>();
 
         // Apply a small upward force at the start of the game
-        playerRb.AddForce(Vector3.up * 5, ForceMode.Impulse);
+        PlayerRb.AddForce(Vector3.up * 5, ForceMode.Impulse);
 
     }
 
@@ -39,7 +40,7 @@ public class PlayerControllerX : MonoBehaviour
         // While space is pressed and player is low enough, float up
         if (Input.GetKey(KeyCode.Space)&& isLowEnough && !gameOver)
         {
-            playerRb.AddForce(Vector3.up * floatForce);
+            PlayerRb.AddForce(Vector3.up * floatForce);
         }
         if (transform.position.y >13)
         {
@@ -77,7 +78,7 @@ public class PlayerControllerX : MonoBehaviour
 
         else if (other.gameObject.CompareTag("Ground") && !gameOver)
         {
-            playerRb.AddForce(Vector3.up * 10, ForceMode.Impulse);
+            PlayerRb.AddForce(Vector3.up * 10, ForceMode.Impulse);
             playerAudio.PlayOneShot(bounceSound, 1.5f);
         }
 
